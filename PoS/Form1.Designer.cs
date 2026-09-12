@@ -29,7 +29,57 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            tableLayoutPanel1 = new TableLayoutPanel();
+            exitBtn = new PictureBox();
+            logoApp = new PictureBox();
+            tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)exitBtn).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)logoApp).BeginInit();
             SuspendLayout();
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.BackColor = Color.White;
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.75F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 83.25F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 72F));
+            tableLayoutPanel1.Controls.Add(exitBtn, 2, 0);
+            tableLayoutPanel1.Controls.Add(logoApp, 0, 0);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 3;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 23.2484074F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 76.7515945F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 135F));
+            tableLayoutPanel1.Size = new Size(800, 450);
+            tableLayoutPanel1.TabIndex = 1;
+            // 
+            // exitBtn
+            // 
+            exitBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            exitBtn.Image = (Image)resources.GetObject("exitBtn.Image");
+            exitBtn.Location = new Point(745, 15);
+            exitBtn.Margin = new Padding(3, 15, 15, 3);
+            exitBtn.Name = "exitBtn";
+            exitBtn.Size = new Size(40, 40);
+            exitBtn.SizeMode = PictureBoxSizeMode.Zoom;
+            exitBtn.TabIndex = 1;
+            exitBtn.TabStop = false;
+            exitBtn.Click += exitBtn_Click;
+            // 
+            // logoApp
+            // 
+            logoApp.Dock = DockStyle.Top;
+            logoApp.Image = (Image)resources.GetObject("logoApp.Image");
+            logoApp.Location = new Point(15, 15);
+            logoApp.Margin = new Padding(15, 15, 3, 3);
+            logoApp.Name = "logoApp";
+            logoApp.Size = new Size(103, 40);
+            logoApp.SizeMode = PictureBoxSizeMode.Zoom;
+            logoApp.TabIndex = 0;
+            logoApp.TabStop = false;
             // 
             // Form1
             // 
@@ -37,14 +87,21 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             ControlBox = false;
+            Controls.Add(tableLayoutPanel1);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
             Text = "Form1";
             WindowState = FormWindowState.Maximized;
+            tableLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)exitBtn).EndInit();
+            ((System.ComponentModel.ISupportInitialize)logoApp).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
+        private TableLayoutPanel tableLayoutPanel1;
+        private PictureBox logoApp;
+        private PictureBox exitBtn;
     }
 }
