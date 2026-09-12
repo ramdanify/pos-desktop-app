@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PoS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f982e25359d7c02b49a777d6193cc53377b279e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PoS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PoS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
