@@ -32,27 +32,31 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             exitBtn = new PictureBox();
             logoApp = new PictureBox();
+            backgroundPct = new PictureBox();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)exitBtn).BeginInit();
             ((System.ComponentModel.ISupportInitialize)logoApp).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)backgroundPct).BeginInit();
             SuspendLayout();
             // 
             // tableLayoutPanel1
             // 
-            tableLayoutPanel1.BackColor = Color.White;
+            tableLayoutPanel1.BackColor = Color.Transparent;
             tableLayoutPanel1.ColumnCount = 3;
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.75F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 83.25F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 72F));
             tableLayoutPanel1.Controls.Add(exitBtn, 2, 0);
             tableLayoutPanel1.Controls.Add(logoApp, 0, 0);
+            tableLayoutPanel1.Controls.Add(backgroundPct, 1, 1);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 3;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 23.2484074F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 76.7515945F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 135F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 85F));
             tableLayoutPanel1.Size = new Size(800, 450);
             tableLayoutPanel1.TabIndex = 1;
             // 
@@ -81,13 +85,28 @@
             logoApp.TabIndex = 0;
             logoApp.TabStop = false;
             // 
+            // backgroundPct
+            // 
+            tableLayoutPanel1.SetColumnSpan(backgroundPct, 3);
+            backgroundPct.Dock = DockStyle.Fill;
+            backgroundPct.Image = (Image)resources.GetObject("backgroundPct.Image");
+            backgroundPct.Location = new Point(3, 367);
+            backgroundPct.Name = "backgroundPct";
+            backgroundPct.Size = new Size(794, 80);
+            backgroundPct.SizeMode = PictureBoxSizeMode.StretchImage;
+            backgroundPct.TabIndex = 2;
+            backgroundPct.TabStop = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
             ControlBox = false;
             Controls.Add(tableLayoutPanel1);
+            DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
@@ -96,6 +115,7 @@
             tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)exitBtn).EndInit();
             ((System.ComponentModel.ISupportInitialize)logoApp).EndInit();
+            ((System.ComponentModel.ISupportInitialize)backgroundPct).EndInit();
             ResumeLayout(false);
         }
 
@@ -103,5 +123,7 @@
         private TableLayoutPanel tableLayoutPanel1;
         private PictureBox logoApp;
         private PictureBox exitBtn;
+        private PictureBox backgroundPct;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
     }
 }
