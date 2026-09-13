@@ -31,3 +31,8 @@ C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\bin\Debug\net10.0-windows\runti
 C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.csproj.AssemblyReference.cache
 C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.csproj.Up2Date
 C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.DashboardPage.resources
+C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.CatalogControl.resources
+C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.HistoryControl.resources
+C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.InsightsControl.resources
+C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.ProfileControl.resources
+C:\Users\pocor\Music\SeCool\Bu Sinta\PoS\PoS\PoS\obj\Debug\net10.0-windows\PoS.TransactionControl.resources

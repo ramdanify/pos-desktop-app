@@ -1,11 +1,26 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Compile Update="CatalogControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="DashboardPage.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="HistoryControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="InsightsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="LoginPage.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProfileControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="TransactionControl.cs">
+      <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
 </Project>

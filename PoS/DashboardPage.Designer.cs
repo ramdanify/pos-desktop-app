@@ -37,7 +37,7 @@
             btnCatalog = new Button();
             btnHistory = new Button();
             btnLogout = new Button();
-            mainPanel = new Panel();
+            mainPanel = new TableLayoutPanel();
             sidePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -94,6 +94,7 @@
             btnProfile.TabIndex = 1;
             btnProfile.Text = "Profile";
             btnProfile.UseVisualStyleBackColor = true;
+            btnProfile.Click += this.btnProfile_Click;
             // 
             // btnInsights
             // 
@@ -174,11 +175,10 @@
             btnLogout.TextAlign = ContentAlignment.MiddleLeft;
             btnLogout.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnLogout.UseVisualStyleBackColor = true;
-            btnLogout.Click += this.btnLogout_Click;
+            btnLogout.Click += btnLogout_Click;
             // 
             // mainPanel
             // 
-            mainPanel.BackColor = Color.FromArgb(245, 248, 255);
             mainPanel.Dock = DockStyle.Fill;
             mainPanel.Location = new Point(180, 0);
             mainPanel.Name = "mainPanel";
@@ -217,6 +217,6 @@
         private Button btnCatalog;
         private Button btnHistory;
         private Button btnLogout;
-        private Panel mainPanel;
+        private TableLayoutPanel mainPanel;
     }
 }

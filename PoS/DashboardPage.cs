@@ -13,6 +13,41 @@ namespace PoS
         public DashboardPage()
         {
             InitializeComponent();
+            mainPanel.Dock = DockStyle.Fill;
+            mainPanel.BringToFront();
+        }
+
+        private void SwitchPage(UserControl page)
+        {
+            mainPanel.Controls.Clear();
+            page.Dock = DockStyle.Fill;
+            mainPanel.Controls.Add(page);
+            page.BringToFront();
+        }
+
+        private void HighlightActiveButton(Button activeButton)
+        {
+            Button[] navButtons = { btnProfile, btnInsights, btnTransaction, btnCatalog, btnHistory };
+
+            foreach (Button btn in navButtons)
+            {
+                if (btn == activeButton)
+                {
+                    btn.BackColor = Color.FromArgb(235, 240, 255);
+                    btn.ForeColor = Color.FromArgb(13, 110, 253);
+                }
+                else
+                {
+                    btn.BackColor = Color.Transparent;
+                    btn.ForeColor = Color.DimGray;
+                }
+            }
+        }
+
+        private void btnProfile_Click(object sender, EventArgs e)
+        {
+            SwitchPage(new ProfileControl());
+            HighlightActiveButton(btnProfile);
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
