@@ -58,6 +58,9 @@ namespace PoS
                                     if (BCrypt.Net.BCrypt.Verify(password, hashedPassword))
                                     {
                                         MessageBox.Show("Login successful!");
+                                        DashboardPage dashboard = new DashboardPage();
+                                        dashboard.Show();
+                                        this.Hide();
                                     }
                                     else
                                     {

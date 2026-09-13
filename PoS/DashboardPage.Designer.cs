@@ -174,6 +174,7 @@
             btnLogout.TextAlign = ContentAlignment.MiddleLeft;
             btnLogout.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += this.btnLogout_Click;
             // 
             // mainPanel
             // 
