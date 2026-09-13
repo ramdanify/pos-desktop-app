@@ -1,20 +1,22 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace PoS
 {
     public partial class DashboardPage : Form
     {
-        public DashboardPage()
+        public string CurrentUsername { get; private set; }
+
+        public DashboardPage(string username)
         {
             InitializeComponent();
+            CurrentUsername = username;
+
             mainPanel.Dock = DockStyle.Fill;
             mainPanel.BringToFront();
+            SwitchPage(new ProfileControl(CurrentUsername));
+            HighlightActiveButton(btnProfile);
         }
 
         private void SwitchPage(UserControl page)
@@ -46,7 +48,8 @@ namespace PoS
 
         private void btnProfile_Click(object sender, EventArgs e)
         {
-            SwitchPage(new ProfileControl());
+            // Kirim CurrentUsername saat tombol profil ditekan
+            SwitchPage(new ProfileControl(CurrentUsername));
             HighlightActiveButton(btnProfile);
         }
 

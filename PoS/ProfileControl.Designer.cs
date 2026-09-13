@@ -7,7 +7,7 @@
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>   
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
@@ -131,7 +131,6 @@
             lblId.TabIndex = 4;
             lblId.Text = "ID: EMP-001";
             lblId.TextAlign = ContentAlignment.MiddleCenter;
-            lblId.Click += lblId_Click;
             // 
             // lblShift
             // 
