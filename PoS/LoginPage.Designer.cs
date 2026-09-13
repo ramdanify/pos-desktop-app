@@ -65,7 +65,6 @@
             gridLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 70F));
             gridLayout.Size = new Size(800, 450);
             gridLayout.TabIndex = 1;
-            gridLayout.Paint += tableLayoutPanel1_Paint;
             // 
             // exitBtn
             // 
@@ -127,7 +126,6 @@
             headerLoginForm.TabIndex = 0;
             headerLoginForm.Text = "Account Login";
             headerLoginForm.TextAlign = ContentAlignment.MiddleCenter;
-            headerLoginForm.Click += headerLoginForm_Click;
             // 
             // txtUsername
             // 
@@ -147,7 +145,6 @@
             txtPassword.Size = new Size(174, 27);
             txtPassword.TabIndex = 2;
             txtPassword.UseSystemPasswordChar = true;
-            txtPassword.TextChanged += textBox2_TextChanged;
             // 
             // loginBtn
             // 
