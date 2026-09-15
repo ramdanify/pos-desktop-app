@@ -90,5 +90,11 @@ namespace PoS
             SwitchPage(new HistoryControl());
             HighlightActiveButton(btnHistory);
         }
+
+        private void btnCatalog_Click(object sender, EventArgs e)
+        {
+            SwitchPage(new CatalogControl());
+            HighlightActiveButton(btnCatalog);
+        }
     }
 }

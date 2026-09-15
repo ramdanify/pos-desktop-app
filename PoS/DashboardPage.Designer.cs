@@ -142,6 +142,7 @@
             btnCatalog.TabIndex = 4;
             btnCatalog.Text = "Catalog";
             btnCatalog.UseVisualStyleBackColor = true;
+            btnCatalog.Click += btnCatalog_Click;
             // 
             // btnHistory
             // 
