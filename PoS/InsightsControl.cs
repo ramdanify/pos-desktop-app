@@ -9,7 +9,6 @@ namespace PoS
 {
     public partial class InsightsControl : UserControl
     {
-        // Data dinamis dari Database
         private List<string> freqLabels = new List<string>();
         private List<int> freqValues = new List<int>();
 
@@ -46,7 +45,6 @@ namespace PoS
                 {
                     conn.Open();
 
-                    // 1. Ambil frekuensi transaksi 7 hari terakhir
                     string freqQuery = @"
                         SELECT 
                             DATE_FORMAT(transaction_date, '%d/%m') AS t_date,
@@ -66,7 +64,6 @@ namespace PoS
                         }
                     }
 
-                    // 2. Ambil Top 5 Menu terlaris 1 bulan terakhir
                     string menuQuery = @"
                         SELECT 
                             m.menu_name, 
@@ -92,15 +89,13 @@ namespace PoS
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Gagal mengambil data insight: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Failed to load insights data: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            // Refresh tampilan canvas chart
             pnlFrequencyChart.Invalidate();
             pnlHistogramChart.Invalidate();
         }
 
-        // --- Render Line Chart (Frequent of Customer) ---
         private void PnlFrequencyChart_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -118,7 +113,6 @@ namespace PoS
             using (Brush dotBrush = new SolidBrush(Color.FromArgb(37, 99, 235)))
             using (Font font = new Font("Segoe UI", 9F))
             {
-                // Grid garis horizontal acuan
                 for (int i = 0; i <= 4; i++)
                 {
                     float y = pad + i * (h - pad * 2) / 4f;
@@ -127,13 +121,12 @@ namespace PoS
 
                 if (freqValues.Count == 0)
                 {
-                    string noData = "Belum ada transaksi 7 hari terakhir";
+                    string noData = "No transactions in the last 7 days";
                     SizeF sz = g.MeasureString(noData, font);
                     g.DrawString(noData, font, textBrush, (w - sz.Width) / 2, (h - sz.Height) / 2);
                     return;
                 }
 
-                // Cari nilai tertinggi untuk skala vertikal
                 int maxVal = 5;
                 foreach (int v in freqValues)
                 {
@@ -149,11 +142,9 @@ namespace PoS
                     float y = (h - pad) - ((float)freqValues[i] / maxVal) * (h - pad * 2);
                     points[i] = new PointF(x, y);
 
-                    // Tanggal di bawah
                     SizeF txtSize = g.MeasureString(freqLabels[i], font);
                     g.DrawString(freqLabels[i], font, textBrush, x - (txtSize.Width / 2), h - pad + 10);
 
-                    // Angka pelanggan di atas titik
                     string valText = freqValues[i].ToString();
                     SizeF valSize = g.MeasureString(valText, font);
                     g.DrawString(valText, font, textBrush, x - (valSize.Width / 2), y - 20);
@@ -172,7 +163,6 @@ namespace PoS
             }
         }
 
-        // --- Render Histogram (Menu Sales Last Month) ---
         private void PnlHistogramChart_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -197,7 +187,7 @@ namespace PoS
 
                 if (menuValues.Count == 0)
                 {
-                    string noData = "Belum ada penjualan 1 bulan terakhir";
+                    string noData = "No sales in the last month";
                     SizeF sz = g.MeasureString(noData, font);
                     g.DrawString(noData, font, textBrush, (w - sz.Width) / 2, (h - sz.Height) / 2);
                     return;
@@ -218,15 +208,12 @@ namespace PoS
                     float x = pad + (i * slotWidth) + (slotWidth - barWidth) / 2;
                     float y = (h - pad) - barHeight;
 
-                    // Gambar Bar Histogram
                     g.FillRectangle(barBrush, x, y, barWidth, barHeight);
 
-                    // Angka total qty di atas bar
                     string qty = menuValues[i].ToString();
                     SizeF qtySize = g.MeasureString(qty, font);
                     g.DrawString(qty, font, textBrush, x + (barWidth - qtySize.Width) / 2, y - 18);
 
-                    // Nama Menu di bawah sumbu X (dipotong jika terlalu panjang)
                     string displayName = menuLabels[i].Length > 8 ? menuLabels[i].Substring(0, 7) + ".." : menuLabels[i];
                     SizeF txtSize = g.MeasureString(displayName, font);
                     g.DrawString(displayName, font, textBrush, x + (barWidth - txtSize.Width) / 2, h - pad + 10);

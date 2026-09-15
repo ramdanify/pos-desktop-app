@@ -126,6 +126,7 @@
             btnTransaction.TabIndex = 3;
             btnTransaction.Text = "Transaction";
             btnTransaction.UseVisualStyleBackColor = true;
+            btnTransaction.Click += btnTransaction_Click;
             // 
             // btnCatalog
             // 

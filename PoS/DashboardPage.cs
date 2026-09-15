@@ -78,5 +78,11 @@ namespace PoS
             SwitchPage(new InsightsControl());
             HighlightActiveButton(btnInsights);
         }
+
+        private void btnTransaction_Click(object sender, EventArgs e)
+        {
+            SwitchPage(new TransactionControl(CurrentUsername));
+            HighlightActiveButton(btnTransaction);
+        }
     }
 }
