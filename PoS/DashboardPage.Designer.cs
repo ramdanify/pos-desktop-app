@@ -157,6 +157,7 @@
             btnHistory.TabIndex = 5;
             btnHistory.Text = "History";
             btnHistory.UseVisualStyleBackColor = true;
+            btnHistory.Click += btnHistory_Click;
             // 
             // btnLogout
             // 

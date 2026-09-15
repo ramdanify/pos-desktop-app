@@ -84,5 +84,11 @@ namespace PoS
             SwitchPage(new TransactionControl(CurrentUsername));
             HighlightActiveButton(btnTransaction);
         }
+
+        private void btnHistory_Click(object sender, EventArgs e)
+        {
+            SwitchPage(new HistoryControl());
+            HighlightActiveButton(btnHistory);
+        }
     }
 }

@@ -212,7 +212,7 @@
             btnCheckout.Name = "btnCheckout";
             btnCheckout.Size = new Size(196, 48);
             btnCheckout.TabIndex = 2;
-            btnCheckout.Text = "Cetak Struk";
+            btnCheckout.Text = "Print Receipt";
             btnCheckout.UseVisualStyleBackColor = false;
             btnCheckout.Click += btnCheckout_Click;
             // 

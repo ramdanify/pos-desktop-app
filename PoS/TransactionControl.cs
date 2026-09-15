@@ -273,7 +273,6 @@ namespace PoS
             sb.AppendLine($"Transaction No : {transactionCode}");
             sb.AppendLine($"Date           : {date:dd/MM/yyyy HH:mm}");
             sb.AppendLine($"Cashier        : {cashierName}");
-            sb.AppendLine($"Customer       : General");
             sb.AppendLine(dividerSingle);
             sb.AppendLine(string.Format("{0,-13} {1,3}  {2,7}  {3,7}", "Item", "Qty", "Price", "Total"));
             sb.AppendLine(dividerSingle);
