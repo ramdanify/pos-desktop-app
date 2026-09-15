@@ -48,7 +48,6 @@ namespace PoS
 
         private void btnProfile_Click(object sender, EventArgs e)
         {
-            // Kirim CurrentUsername saat tombol profil ditekan
             SwitchPage(new ProfileControl(CurrentUsername));
             HighlightActiveButton(btnProfile);
         }
@@ -67,6 +66,17 @@ namespace PoS
         private void DashboardPage_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnInsights_Click(object sender, EventArgs e)
+        {
+            SwitchPage(new InsightsControl());
+            HighlightActiveButton(btnInsights);
         }
     }
 }

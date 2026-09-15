@@ -53,7 +53,7 @@ namespace PoS
                                 lblUsername.Text = "@" + reader["username"].ToString();
                                 if (reader["shift"] == "daytime")
                                 {
-                                    lblShift.Text = $"Shift: 07:00 - 14:00";
+                                    lblShift.Text = "Shift: 07:00 - 14:00";
                                 }
                                 else
                                 {

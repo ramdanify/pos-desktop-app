@@ -94,7 +94,7 @@
             btnProfile.TabIndex = 1;
             btnProfile.Text = "Profile";
             btnProfile.UseVisualStyleBackColor = true;
-            btnProfile.Click += this.btnProfile_Click;
+            btnProfile.Click += btnProfile_Click;
             // 
             // btnInsights
             // 
@@ -110,6 +110,7 @@
             btnInsights.TabIndex = 2;
             btnInsights.Text = "Insights";
             btnInsights.UseVisualStyleBackColor = true;
+            btnInsights.Click += btnInsights_Click;
             // 
             // btnTransaction
             // 
@@ -179,9 +180,11 @@
             // 
             // mainPanel
             // 
+            mainPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             mainPanel.Dock = DockStyle.Fill;
             mainPanel.Location = new Point(180, 0);
             mainPanel.Name = "mainPanel";
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             mainPanel.Size = new Size(620, 450);
             mainPanel.TabIndex = 1;
             // 
