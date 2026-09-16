@@ -17,12 +17,13 @@ namespace PoS
             public int IdMenu { get; set; }
             public string Name { get; set; }
             public decimal Price { get; set; }
+            public int Stock { get; set; }
 
             public decimal FormattedPrice => Price < 1000 ? Price * 1000 : Price;
 
             public override string ToString()
             {
-                return $"{Name} - {FormattedPrice.ToString("N0", IdCulture)}";
+                return $"{Name} - {FormattedPrice.ToString("N0", IdCulture)} (Stock: {Stock})";
             }
         }
 
@@ -96,7 +97,7 @@ namespace PoS
                 using (MySqlConnection conn = loginPage.GetConnection())
                 {
                     conn.Open();
-                    string query = "SELECT id_menu, menu_name, price FROM menu ORDER BY menu_name ASC";
+                    string query = "SELECT id_menu, menu_name, price, stock FROM menu ORDER BY menu_name ASC";
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
@@ -106,7 +107,8 @@ namespace PoS
                             {
                                 IdMenu = Convert.ToInt32(reader["id_menu"]),
                                 Name = reader["menu_name"].ToString(),
-                                Price = Convert.ToDecimal(reader["price"])
+                                Price = Convert.ToDecimal(reader["price"]),
+                                Stock = Convert.ToInt32(reader["stock"])
                             });
                         }
                     }
@@ -121,6 +123,31 @@ namespace PoS
             {
                 MessageBox.Show($"Failed to load menu list: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private int GetCurrentStock(int idMenu)
+        {
+            try
+            {
+                using (MySqlConnection conn = loginPage.GetConnection())
+                {
+                    conn.Open();
+                    string query = "SELECT stock FROM menu WHERE id_menu = @id LIMIT 1";
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", idMenu);
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && int.TryParse(result.ToString(), out int stock))
+                        {
+                            return stock;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return 0;
         }
 
         private void txtQuantity_KeyPress(object sender, KeyPressEventArgs e)
@@ -146,7 +173,23 @@ namespace PoS
                 return;
             }
 
+            int availableStock = GetCurrentStock(selectedMenu.IdMenu);
             CartItem existing = cartList.Find(c => c.IdMenu == selectedMenu.IdMenu);
+            int currentCartQty = existing != null ? existing.Quantity : 0;
+            int requestedTotal = currentCartQty + qty;
+
+            if (availableStock <= 0)
+            {
+                MessageBox.Show($"Item '{selectedMenu.Name}' is out of stock.", "Out of Stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (requestedTotal > availableStock)
+            {
+                MessageBox.Show($"Insufficient stock for '{selectedMenu.Name}'.\nAvailable stock: {availableStock}\nAlready in cart: {currentCartQty}", "Stock Limit Reached", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (existing != null)
             {
                 existing.Quantity += qty;
@@ -230,8 +273,21 @@ namespace PoS
                             string detailQuery = "INSERT INTO detail_transaction (id_transaction, id_menu, quantity, subtotal) " +
                                                  "VALUES (@transId, @menuId, @qty, @subtotal)";
 
+                            string updateStockQuery = "UPDATE menu SET stock = stock - @qty WHERE id_menu = @menuId AND stock >= @qty";
+
                             foreach (var item in cartList)
                             {
+                                using (MySqlCommand cmdStock = new MySqlCommand(updateStockQuery, conn, transaction))
+                                {
+                                    cmdStock.Parameters.AddWithValue("@qty", item.Quantity);
+                                    cmdStock.Parameters.AddWithValue("@menuId", item.IdMenu);
+                                    int rowsAffected = cmdStock.ExecuteNonQuery();
+                                    if (rowsAffected == 0)
+                                    {
+                                        throw new Exception($"Stock for '{item.Name}' is no longer sufficient to complete the checkout.");
+                                    }
+                                }
+
                                 using (MySqlCommand cmdDetail = new MySqlCommand(detailQuery, conn, transaction))
                                 {
                                     cmdDetail.Parameters.AddWithValue("@transId", newTransactionId);
@@ -252,11 +308,12 @@ namespace PoS
                     }
                 }
 
+                LoadMenuItems();
                 ShowReceiptPopup(newTransactionId, transactionTime, totals.Subtotal, totals.Tax, totals.GrandTotal);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to complete transaction: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Failed to complete transaction: {ex.Message}", "Transaction Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -268,7 +325,7 @@ namespace PoS
 
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(dividerDouble);
-            sb.AppendLine("             HAPPY SHOP           ");
+            sb.AppendLine("           COFFEE & BREAD         ");
             sb.AppendLine(dividerDouble);
             sb.AppendLine($"Transaction No : {transactionCode}");
             sb.AppendLine($"Date           : {date:dd/MM/yyyy HH:mm}");
@@ -304,7 +361,7 @@ namespace PoS
 
             cartList.Clear();
             UpdateCartUI();
-            if (cmbMenu.Items.Count > 0) cmbMenu.SelectedIndex = 0;
+            LoadMenuItems();
             txtQuantity.Text = "1";
         }
     }

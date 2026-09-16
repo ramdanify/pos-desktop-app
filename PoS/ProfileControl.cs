@@ -51,7 +51,9 @@ namespace PoS
                                 lblId.Text = $"ID: EMP-{Convert.ToInt32(reader["id_cashier"]):D3}";
                                 lblName.Text = reader["cashier_name"].ToString();
                                 lblUsername.Text = "@" + reader["username"].ToString();
-                                if (reader["shift"] == "daytime")
+                                string shift = reader["shift"]?.ToString()?.Trim();
+
+                                if (string.Equals(shift, "daytime", StringComparison.OrdinalIgnoreCase))
                                 {
                                     lblShift.Text = "Shift: 07:00 - 14:00";
                                 }
